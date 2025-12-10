@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>IUL Performance Marketing</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,6 +23,9 @@
         background-color: var(--bg-dark);
         color: var(--text-primary);
         line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: hidden;
       }
       *, *::before, *::after {
         box-sizing: border-box;
@@ -34,6 +37,7 @@
       button {
         cursor: pointer;
         transition: all 0.3s ease;
+        -webkit-tap-highlight-color: transparent;
       }
       .container {
         max-width: 1200px;
@@ -107,7 +111,7 @@
         .grid-2 { grid-template-columns: 1fr 1fr; }
       }
 
-      /* Logo & Mobile Responsiveness */
+      /* Logo */
       .logo-container {
         display: flex;
         align-items: center;
@@ -126,11 +130,48 @@
         line-height: 1;
       }
 
-      /* Mobile Specific Overrides */
-      @media (max-width: 600px) {
+      /* --- MOBILE OPTIMIZATION (iPhone 11 - 17 Pro Max focus) --- */
+      @media (max-width: 768px) {
+        /* Typography - Prevent jumps and orphans */
+        h1 { font-size: 2.2rem !important; line-height: 1.2 !important; word-wrap: break-word; }
+        h2 { font-size: 1.75rem !important; line-height: 1.3 !important; }
+        h3 { font-size: 1.5rem !important; }
+        h4 { font-size: 1.25rem !important; }
+        p, li { font-size: 1rem !important; line-height: 1.6 !important; }
+        
+        /* Container - Adjust padding */
+        .container { padding: 0 24px; }
+        .section { padding: 60px 0; }
+
+        /* Buttons - Full width for easier tapping */
+        .btn-primary, .btn-secondary {
+          width: 100%;
+          padding: 16px;
+          display: flex;
+          justify-content: center;
+        }
+
+        /* Flex Utilities */
+        .flex-mobile-col {
+          flex-direction: column !important;
+          gap: 20px !important;
+          align-items: stretch !important;
+        }
+
+        /* Hide specific desktop elements */
+        .desktop-divider {
+          display: none !important;
+        }
+
+        /* Input Zoom Fix for iOS */
+        input, select, textarea {
+          font-size: 16px !important;
+        }
+        
+        /* Logo adjustments */
         .logo-container {
-          gap: 10px;
-          margin-bottom: 20px; /* Added spacing for mobile */
+          gap: 12px;
+          margin-bottom: 20px;
         }
         .logo-icon {
           width: 48px;
@@ -139,34 +180,17 @@
         .logo-text {
           font-size: 1.4rem;
         }
-        .section {
-          padding: 60px 0;
-        }
         
-        /* Helpers to show/hide based on device */
-        .mobile-only {
-          display: block !important;
-        }
-        .desktop-only {
-          display: none !important;
-        }
-        
-        /* Spacing Fixes */
-        .mobile-spacer {
-          height: 20px;
-        }
+        .mobile-only { display: block !important; }
+        .desktop-only { display: none !important; }
+        .mobile-spacer { height: 20px; }
       }
 
-      @media (min-width: 601px) {
-        .mobile-only {
-          display: none !important;
-        }
-        .desktop-only {
-          display: flex !important; /* or block depending on use */
-        }
-        .logo-container {
-          margin-bottom: 0;
-        }
+      @media (min-width: 769px) {
+        .mobile-only { display: none !important; }
+        .desktop-only { display: flex !important; }
+        .logo-container { margin-bottom: 0; }
+        .desktop-divider { display: block !important; }
       }
     </style>
   <script type="importmap">
